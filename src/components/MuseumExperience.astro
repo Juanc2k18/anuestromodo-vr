@@ -1,0 +1,24 @@
+---
+import Viewer from './Viewer.astro';
+import type { ViewerConfig } from '../features/viewer-shared';
+import { interfaceFor } from '../i18n';
+import './museum-experience.css';
+
+interface Props { config: ViewerConfig }
+const { config } = Astro.props;
+const { t } = interfaceFor();
+const play = t.museumPlay;
+const guide = [
+  [play.look, play.lookHint], [play.walk, play.walkHint], [play.touch, play.touchHint],
+];
+---
+<div><section class="wrap play-experience" id="museo" tabindex="-1" aria-labelledby="play-room-title">
+  <h1 id="play-room-title">{play.title}</h1>
+  <Viewer config={config}>
+    <img slot="poster" class="play-room-preview" src="/images/museum-sala.webp" alt="" width="1200" height="760" decoding="async" />
+  </Viewer>
+  <!-- The 3D view points screen readers to these controls (aria-describedby). -->
+  <ul id="museum-controls" class="sr-only">
+    {guide.map(([title, text]) => <li>{title}: {text}</li>)}
+  </ul>
+</section></div>

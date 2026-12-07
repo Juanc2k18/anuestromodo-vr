@@ -1,0 +1,31 @@
+@import "./tokens.css";
+
+/* Reset mínimo. */
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; background: transparent; }
+a { color: inherit; text-decoration: inherit; }
+ul { list-style: none; }
+
+html { color-scheme: light; background: var(--page); }
+body { min-height: 100svh; background: var(--page); color: var(--page-ink); font: 1rem/1.55 "Outfit Variable", system-ui, sans-serif; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--max); padding-inline: var(--gutter); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1 { font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+
+.pill { border: 2px solid transparent; background: linear-gradient(var(--pill-bg), var(--pill-bg)) padding-box, var(--pill-border) border-box; border-radius: 3rem; display: inline-flex; align-items: center; gap: .85rem; padding: .6rem 1.15rem; min-height: 44px; font-weight: 650; transition: color var(--motion), box-shadow var(--motion); }
+.pill:hover { color: var(--cyan); box-shadow: 0 0 1.1rem #f8b83146; }
+.pill.primary { background: var(--pill-primary) border-box; color: var(--pill-ink); }
+
+.viewer-status:not(:empty) { margin: 1rem 0; color: var(--muted); }
+.viewer-frame { height: clamp(19rem, 55vw, 36rem); min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); }
+.game-actions { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; min-height: 44px; }
+.game-actions .pill { gap: .35rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sin animaciones: una animación en bucle a .01ms se repetiría miles de veces por segundo. */
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

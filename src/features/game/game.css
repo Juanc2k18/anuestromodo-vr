@@ -1,0 +1,132 @@
+.game-frame {
+  position: relative;
+  touch-action: none;
+}
+
+.room-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+  margin-block: 1rem;
+}
+
+.room-recovery button[aria-disabled="true"] {
+  opacity: .65;
+  cursor: default;
+}
+
+.game-joystick {
+  position: absolute;
+  z-index: 1;
+  left: max(.85rem, env(safe-area-inset-left));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--overlay) 92%, transparent);
+  pointer-events: none;
+}
+
+.game-joystick[data-floating] {
+  left: clamp(calc(2.5rem + env(safe-area-inset-left)), var(--stick-x), calc(100% - 2.5rem - env(safe-area-inset-right)));
+  top: clamp(calc(2.5rem + env(safe-area-inset-top)), var(--stick-y), calc(100% - 2.5rem - env(safe-area-inset-bottom)));
+  bottom: auto;
+  translate: -50% -50%;
+}
+
+.game-joystick span {
+  display: block;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+.game-card-button {
+  position: absolute;
+  z-index: 2;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* Captured mouse: a hint at the bottom and a small sight in the middle. */
+.game-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: .5rem 1rem;
+  font-size: .95rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--overlay) 93%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+.game-sight {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #002347aa;
+  pointer-events: none;
+}
+
+
+.video-controls {
+  position: absolute;
+  z-index: 18;
+  left: 50%;
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: min(36rem, calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right))));
+  padding: .5rem .75rem;
+  color: #fff;
+  background: #002347;
+  border: 1px solid #78cce8;
+  border-radius: .85rem;
+}
+.video-controls[data-shown="false"]:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+.video-timeline { display: flex; gap: .75rem; align-items: center; font-variant-numeric: tabular-nums; }
+.video-timeline input { flex: 1; min-width: 0; min-height: 44px; accent-color: #f8b831; }
+.video-buttons { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
+.video-buttons button {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: .5rem;
+  border: 1px solid #78cce8;
+  border-radius: .45rem;
+  background: #01437d;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Touch: the playlist's buttons, stacked at the bottom right like the other actions. */
+.playlist-buttons {
+  position: absolute;
+  z-index: 2;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .5rem;
+}
+.playlist-buttons .pill { min-height: 48px; justify-content: center; }
+.game-actions:has(> .pill + .pill + .pill) { flex-wrap: wrap; }

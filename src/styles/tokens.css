@@ -1,0 +1,28 @@
+/* Paleta de A Nuestro Modo: azules, amarillo y turquesa. */
+:root {
+  --page: #ffffff;
+  --page-ink: #12304f;
+  --page-muted: #4a5f75;
+  --brand: #015caa;
+  /* Dentro del visor 3D (fondo azul oscuro). */
+  --night: #002347;
+  --panel: #01437d;
+  --line: #3f86c9;
+  --ink: #ffffff;
+  --muted: #d6e8f8;
+  --cyan: #f8b831;
+  --overlay: #002347;
+  --overlay-line: #54aae8;
+  --hover: #01437d;
+  --frame: #00366b;
+  --frame-line: #015caa;
+  --frame-glow: rgba(1, 40, 80, .28);
+  --pill-bg: #002347;
+  --pill-border: linear-gradient(115deg, #54aae8, #61d6da);
+  --pill-primary: linear-gradient(#f8b831, #f8b831);
+  --pill-ink: #002347;
+  --max: 76rem;
+  --gutter: clamp(1rem, 5vw, 4rem);
+  --round: 1.5rem;
+  --motion: 350ms ease-out;
+}

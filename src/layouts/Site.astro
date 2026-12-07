@@ -1,0 +1,34 @@
+---
+import '@fontsource-variable/outfit';
+import '../styles/site.css';
+import { brand, interfaceFor } from '../i18n';
+
+const { t, lang } = interfaceFor();
+const pageTitle = `${brand.name} | ${t.metaTagline}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/assets/logo.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={t.metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={t.metaDescription} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#015caa" />
+    <meta property="og:locale" content="es_PE" />
+    <script is:inline>
+      // Dentro de un iframe de otra web: fondo transparente para que se funda con la página.
+      if (window.self !== window.top) document.documentElement.classList.add('embebido');
+    </script>
+  </head>
+  <body>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

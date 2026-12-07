@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import MuseumExperience from '../components/MuseumExperience.astro';
+import { room } from '../content/catalog';
+
+if (!room) throw new Error('Falta la sala 3D en src/content/rooms/prototype.json');
+---
+<Site>
+  <MuseumExperience config={{ kind: 'game', data: room }} />
+</Site>

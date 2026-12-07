@@ -1,2 +1,1 @@
-# anuestromodo-vr
-A nuestro modo
+Repositorio VR

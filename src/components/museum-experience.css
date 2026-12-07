@@ -1,0 +1,83 @@
+.play-experience { padding-block: clamp(2.4rem, 5vw, 4.5rem); scroll-margin-top: 1.1rem; }
+.play-experience > h1 { text-align: center; font-size: clamp(1.65rem, 3.3vw, 2.6rem); }
+.play-experience .viewer-shell { margin-top: 1.4rem; }
+.play-experience .viewer-display {
+  --play-screen-height: clamp(22rem, 51vw, 38rem);
+  position: relative;
+  isolation: isolate;
+  min-height: var(--play-screen-height);
+  border: 1px solid var(--frame-line);
+  border-radius: clamp(1rem, 2.4vw, 1.8rem);
+  background: var(--frame);
+  box-shadow: 0 0 1.75rem var(--frame-glow);
+}
+.play-room-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  z-index: -1;
+  filter: brightness(.63) saturate(1.12);
+}
+.play-experience .viewer-display:has(.viewer-mount:not(:empty)) .play-room-preview { visibility: hidden; }
+.play-experience .start-viewer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  min-height: 52px;
+  padding-inline: 2rem;
+}
+.play-experience .viewer-status:not(:empty) {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  width: fit-content;
+  max-width: 38ch;
+  margin: 0 auto;
+  padding: .55rem .85rem;
+  border-radius: .8rem;
+  background: var(--overlay);
+  text-align: center;
+}
+.play-experience .viewer-display:has(.is-pseudo-fullscreen) { isolation: auto; }
+.play-experience .game-frame:not(:fullscreen, .is-pseudo-fullscreen) {
+  height: var(--play-screen-height);
+  margin: 0;
+  border: 0;
+  border-radius: clamp(1rem, 2.4vw, 1.8rem);
+}
+.play-experience .viewer-tools button:hover { border-color: var(--cyan); box-shadow: 0 0 1rem #f8b83146; }
+@media (max-width: 500px) {
+  .play-experience .viewer-display { --play-screen-height: clamp(18rem, 92vw, 24rem); }
+}
+
+/* Página clara de A Nuestro Modo: título azul; el texto dentro del visor 3D sigue claro. */
+.play-experience > h1 { color: var(--brand); }
+.play-experience .viewer-display { color: var(--ink); }
+/* Al empezar el recorrido solo la vista 3D conserva la caja azul; el texto de abajo queda sobre la página. */
+.play-experience .viewer-display:has(.viewer-mount:not(:empty)) {
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.play-experience .game-frame:not(:fullscreen, .is-pseudo-fullscreen) {
+  border: 1px solid var(--frame-line);
+  background: var(--frame);
+  box-shadow: 0 0 1.75rem var(--frame-glow);
+}
+.play-experience :is(.room-recovery, .game-actions) {
+  color: var(--page-ink);
+  --muted: var(--page-muted);
+  --cyan: var(--brand);
+  --pill-bg: #ffffff;
+  --pill-border: linear-gradient(var(--brand), var(--brand));
+}
+
+/* Dentro de un iframe de otra web: fondo transparente y menos aire arriba y abajo. */
+html.embebido, html.embebido body { background: transparent; }
+html.embebido .play-experience { padding-block: .5rem 1rem; }

@@ -1,0 +1,73 @@
+.viewer-frame { position: relative; }
+
+.viewer-tools {
+  position: absolute;
+  z-index: 20;
+  top: max(.65rem, env(safe-area-inset-top));
+  right: max(.65rem, env(safe-area-inset-right));
+  display: flex;
+  gap: .5rem;
+}
+
+.tool-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--overlay) 85%, transparent);
+  border: 1px solid var(--overlay-line);
+  border-radius: 50%;
+  backdrop-filter: blur(6px);
+  transition: color 200ms ease-out, background-color 200ms ease-out;
+}
+.tool-button:hover { color: var(--cyan); background: var(--hover); }
+.tool-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.viewer-toast {
+  position: absolute;
+  z-index: 21;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: max-content;
+  max-width: min(30rem, calc(100% - 2rem));
+  padding: .6rem 1rem;
+  text-align: center;
+  font-size: .95rem;
+  background: color-mix(in srgb, var(--overlay) 93%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+/* Full screen: native (:fullscreen) or emulated on iPhone. */
+.viewer-frame:fullscreen,
+.viewer-frame.is-pseudo-fullscreen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+.viewer-frame.is-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  height: 100dvh;
+}
+html.immersive-lock, html.immersive-lock body { overflow: hidden; overscroll-behavior: none; }
+
+.vr-button { width: auto; padding-inline: 1rem; border-radius: 2rem; font: inherit; font-weight: 600; }
+.vr-button:disabled { opacity: .6; cursor: wait; }
+/* A headset is connected: a slow glow invites the visitor to put it on. */
+.vr-button:not(:disabled) { animation: vr-invite 2.4s ease-in-out infinite; }
+.vr-button:hover, .vr-button:focus-visible { animation: none; }
+@keyframes vr-invite {
+  0%, 100% { border-color: var(--overlay-line); box-shadow: 0 0 0 0 #8ae8ff00; }
+  50% { border-color: #8ae8ff; box-shadow: 0 0 1.1rem .15rem #8ae8ff66; }
+}
+@media (prefers-reduced-motion: reduce) { .vr-button:not(:disabled) { animation: none; } }
+

@@ -1,0 +1,97 @@
+---
+import { interfaceFor } from '../i18n';
+import type { ViewerConfig } from '../features/viewer-shared';
+
+interface Props { config: ViewerConfig }
+const { config } = Astro.props;
+const { t } = interfaceFor();
+---
+<section class="viewer-shell" aria-label={t.play} data-viewer={JSON.stringify(config)} data-messages={JSON.stringify(t)}>
+  <div class="viewer-display">
+    <slot name="poster" />
+    <button class="pill primary start-viewer" type="button" hidden>{t.start}</button>
+    <p class="viewer-status" role="status"></p>
+    <div class="viewer-mount"></div>
+  </div>
+</section>
+<script>
+  import type { Messages, ViewerConfig } from '../features/viewer-shared';
+
+  // Astro only emits the React preamble for hydrated Astro islands. In development
+  // it must run before any React module loads, including the early warm-up import.
+  const loadPreamble = async () => {
+    if (import.meta.env.DEV) await import('@vitejs/plugin-react/preamble');
+  };
+  const importGame = async () => {
+    await loadPreamble();
+    return import('../features/game/Game');
+  };
+  let gameModule: ReturnType<typeof importGame> | undefined;
+  function loadGame() {
+    gameModule ??= importGame().catch((error: unknown) => {
+      gameModule = undefined;
+      throw error;
+    });
+    return gameModule;
+  }
+
+  for (const section of document.querySelectorAll<HTMLElement>('[data-viewer]')) {
+    const button = section.querySelector<HTMLButtonElement>('.start-viewer')!;
+    const status = section.querySelector<HTMLElement>('.viewer-status')!;
+    const mount = section.querySelector<HTMLElement>('.viewer-mount')!;
+    const config: ViewerConfig = JSON.parse(section.dataset.viewer!);
+    const messages: Messages = JSON.parse(section.dataset.messages!);
+    button.hidden = false;
+    let initialTouch = false;
+    button.addEventListener('pointerdown', (event) => { initialTouch = event.pointerType === 'touch'; });
+    button.addEventListener('keydown', () => { initialTouch = false; });
+    if ('WebGL2RenderingContext' in window) {
+      const warmGame = () => { void loadGame().catch(() => {}); };
+      for (const event of ['pointerenter', 'focus', 'pointerdown']) {
+        button.addEventListener(event, warmGame, { once: true });
+      }
+      // Quien llega a esta página ya eligió entrar al museo: el código 3D (~230 KB comprimido) se descarga
+      // cuando el navegador queda libre, así el botón responde enseguida. No se hace con «ahorro de datos».
+      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+      if (!saveData) {
+        if ('requestIdleCallback' in window) requestIdleCallback(warmGame, { timeout: 3000 });
+        else setTimeout(warmGame, 1500);
+      }
+    }
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = messages.loading;
+      const onError = (error?: unknown) => {
+        if (error && import.meta.env.DEV) console.error(error);
+        status.textContent = messages.loadError;
+        button.hidden = false;
+        button.disabled = false;
+      };
+
+      let dispose: (() => void) | undefined;
+      try {
+        if (!('WebGL2RenderingContext' in window)) throw new Error('WebGL2 unavailable');
+
+        await loadPreamble();
+
+        const [{ createElement }, { createRoot }] = await Promise.all([import('react'), import('react-dom/client')]);
+        const root = createRoot(mount, { onUncaughtError: (error) => queueMicrotask(() => { dispose?.(); onError(error); }) });
+        dispose = () => { root.unmount(); dispose = undefined; };
+        const ready = () => { status.textContent = ''; };
+        const failed = () => {
+          dispose?.();
+          onError();
+        };
+
+        const { default: Game } = await loadGame();
+        root.render(createElement(Game, { config: config.data, messages, initialTouch, ready, failed }));
+
+        button.hidden = true;
+      } catch (error) {
+        dispose?.();
+        onError(error);
+      }
+    });
+  }
+</script>
